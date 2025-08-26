@@ -8,7 +8,11 @@ import rulesConfig from '../../eslint.rules.config.js';
 
 export default tseslint.config(
     {
-        extends: [js.configs.recommended, ...tseslint.configs.recommended, ...rulesConfig],
+        extends: [
+            js.configs.recommended,
+            ...tseslint.configs.recommendedTypeChecked,
+            ...rulesConfig
+        ],
         files: ['**/*.{ts,tsx,js}'],
         languageOptions: {
             globals: globals.browser
