@@ -1,0 +1,39 @@
+{
+  "name": "mna-fin-tool",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "npm": "please-use-yarn",
+    "yarn": ">=1.22.21 <2.0.0",
+    "node": ">=20.18.0 <21.0.0"
+  },
+  "main": "packages/functions/dist/index.js",
+  "scripts": {
+    "dev:client:common": "concurrently \"yarn workspace client run dev\" \"yarn run dev:common\"",
+    "dev:firebase": "concurrently \"yarn workspace functions run dev\" \"firebase emulators:start --project demo-project --import ./.emulator-data --export-on-exit --inspect-functions 9230\"",
+    "dev:client": "yarn workspace client run dev",
+    "dev:common": "yarn workspace skeleton-common run dev",
+    "deploy": "firebase deploy",
+    "build:functions": "yarn workspace functions run build",
+    "eslint": "eslint --max-warnings 0"
+  },
+  "pre-commit": [
+    "eslint"
+  ],
+  "workspaces": [
+    "packages/*"
+  ],
+  "dependencies": {
+    "firebase-admin": "^13.3.0",
+    "firebase-functions": "^6.3.2",
+    "short-uuid": "^5.2.0"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "eslint": "^9.34.0",
+    "eslint-plugin-simple-import-sort": "^12.1.1",
+    "firebase-tools": "^14.4.0",
+    "tsc-alias": "^1.8.16"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "hosting": {
+    "public": "packages/client/dist",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**",
+      "packages/functions/**"
+    ],
+    "rewrites": [
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ]
+  },
+  "functions": {
+    "source": ".",
+    "runtime": "nodejs20",
+     "ignore": [
+       "firebase.json",
+       "**/.*",
+       "**/node_modules/**",
+       "**/packages/client/**"
+     ],
+     "predeploy": [
+       "yarn workspace functions run build"
+     ]
+  },
+  "database": {
+    "rules": "database.json"
+  },
+  "emulators": {
+    "ui": {
+      "enabled": true,
+      "port": 4000
+    },
+    "auth": {
+      "host": "127.0.0.1",
+      "port": 9099
+    },
+    "functions": {
+      "port": 5001
+    },
+    "database": {
+      "host": "127.0.0.1",
+      "port": 9000
+    }
+  }
+}

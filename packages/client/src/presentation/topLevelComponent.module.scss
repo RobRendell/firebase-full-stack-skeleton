@@ -1,0 +1,15 @@
+.topLevelComponent {
+    height: 100%;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+
+    .header {
+        flex: 0 1 20px;
+    }
+
+    .content {
+        flex: 1;
+        overflow: auto;
+    }
+}
